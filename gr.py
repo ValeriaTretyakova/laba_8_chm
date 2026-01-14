@@ -2,9 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 import os
-# Автоматически читаем данные из файла data.txt
+
 if os.path.exists('data.txt'):
-    # Читаем файл, пропуская первую строку (заголовок)
     df = pd.read_csv('data.txt', delim_whitespace=True, skiprows=1, 
                      names=['t', 'x_euler', 'y_euler', 'x_rk2', 'y_rk2'])
 
@@ -42,5 +41,6 @@ plot_method('Явный метод Эйлера', df['t'], df['x_euler'], df['y_
 
 # Рисуем для метода ERK-2
 plot_method('Рунге-Кутты 2', df['t'], df['x_rk2'], df['y_rk2'], 'darkviolet', 'darkviolet', 'darkviolet')
+
 
 plt.show()
